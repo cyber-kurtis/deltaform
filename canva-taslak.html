@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ustour Canva Taslak Replikası</title>
+<style>
+  :root {
+    --canvas-w: 1080px;
+    --canvas-h: 1350px;
+    --blue-left: rgba(20, 94, 140, 0.46);
+    --orange: #d87032;
+    --orange-dark: #c96228;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    gap: 22px;
+    padding: 28px;
+    background: #101820;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+  }
+
+  .toolbar {
+    width: min(100%, 1080px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 16px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .toolbar strong { font-size: 16px; }
+  .toolbar small { display: block; margin-top: 4px; color: rgba(255,255,255,.72); }
+  .toolbar input { max-width: 310px; }
+
+  .story-frame {
+    width: min(100%, var(--canvas-w));
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#0f83d5 0%, #55b9f6 45%, #184660 100%);
+    box-shadow: 0 24px 70px rgba(0,0,0,.45);
+    isolation: isolate;
+  }
+
+  .story-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  .photo-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(180deg, #0b7ed4 0%, #4ab9ff 43%, transparent 44%),
+      linear-gradient(170deg, transparent 0 49%, #2e6f48 49.4% 54%, transparent 54.4%),
+      radial-gradient(ellipse at 72% 48%, #f6f4e9 0 2%, transparent 2.3%),
+      linear-gradient(180deg, transparent 0 55%, #0c4774 55% 62%, #d4d0bc 62% 100%);
+  }
+
+  .left-tint {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 50%;
+    background: var(--blue-left);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .logo-block {
+    position: absolute;
+    left: 9.05%;
+    top: 5.05%;
+    z-index: 2;
+    width: 26.5%;
+    color: #fff;
+  }
+
+  .logo-main {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.2%;
+    height: 60px;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
+  }
+
+  .logo-word {
+    font-weight: 900;
+    font-size: clamp(42px, 7.35vw, 78px);
+    line-height: .78;
+    letter-spacing: -7px;
+    transform: scaleX(1.02);
+  }
+
+  .logo-globe {
+    width: 26.6%;
+    min-width: 52px;
+    transform: translate(-6%, 6%) rotate(-12deg);
+  }
+
+  .logo-line {
+    width: 62%;
+    height: 2px;
+    margin-top: 13px;
+    background: #fff;
+    border-radius: 999px;
+  }
+
+  .logo-tagline {
+    margin-top: -9px;
+    margin-left: 62.5%;
+    white-space: nowrap;
+    font-size: clamp(12px, 1.55vw, 17px);
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+
+  .next-button {
+    position: absolute;
+    left: 0;
+    bottom: 9.65%;
+    width: 21.3%;
+    height: 9.55%;
+    z-index: 2;
+    border: 0;
+    border-radius: 0 999px 999px 0;
+    background: var(--orange);
+    display: grid;
+    place-items: center end;
+    padding-right: 2.2%;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,.10);
+  }
+
+  .next-button:hover { background: var(--orange-dark); }
+
+  .next-circle {
+    width: 35.8%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f6f7f8;
+    display: grid;
+    place-items: center;
+  }
+
+  .next-circle::before {
+    content: "";
+    width: 28%;
+    aspect-ratio: 1;
+    border-top: 3px solid var(--orange);
+    border-right: 3px solid var(--orange);
+    transform: translateX(-12%) rotate(45deg);
+  }
+
+  @media (max-width: 760px) {
+    body { padding: 12px; }
+    .toolbar { flex-direction: column; align-items: flex-start; }
+    .toolbar input { width: 100%; max-width: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>Ustour Canva taslak replikası</strong>
+      <small>1080×1350 oranında; kendi fotoğrafını yükleyince aynı maske, logo ve buton korunur.</small>
+    </div>
+    <input id="photoInput" type="file" accept="image/*" aria-label="Arka plan fotoğrafı yükle">
+  </div>
+
+  <main class="story-frame" aria-label="Canva taslak replikası">
+    <div class="photo-fallback" aria-hidden="true"></div>
+    <img id="storyPhoto" class="story-photo" alt="Tur grubu arka plan fotoğrafı" hidden>
+    <div class="left-tint" aria-hidden="true"></div>
+
+    <section class="logo-block" aria-label="Ustour Welcome Home logosu">
+      <div class="logo-main">
+        <div class="logo-word">ust</div>
+        <svg class="logo-globe" viewBox="0 0 120 90" role="img" aria-label="Globe o harfi">
+          <ellipse cx="60" cy="45" rx="45" ry="31" fill="none" stroke="#fff" stroke-width="7"/>
+          <path d="M18 48c19-18 60-28 89-17M17 61c25-10 61-11 88 1M24 27c18 16 47 24 75 26" fill="none" stroke="#fff" stroke-width="3.5" opacity=".95"/>
+          <path d="M57 13c-17 19-22 45-13 66M71 12c6 22 2 46-14 69M34 18c24 18 44 40 58 62" fill="none" stroke="#fff" stroke-width="3.5" opacity=".95"/>
+          <circle cx="31" cy="31" r="3" fill="#fff"/><circle cx="47" cy="23" r="3" fill="#fff"/><circle cx="73" cy="20" r="3" fill="#fff"/><circle cx="88" cy="34" r="3" fill="#fff"/><circle cx="54" cy="47" r="3" fill="#fff"/><circle cx="80" cy="58" r="3" fill="#fff"/><circle cx="39" cy="64" r="3" fill="#fff"/>
+        </svg>
+        <div class="logo-word">ur</div>
+      </div>
+      <div class="logo-line"></div>
+      <div class="logo-tagline">Welcome Home</div>
+    </section>
+
+    <button class="next-button" type="button" aria-label="Sonraki">
+      <span class="next-circle" aria-hidden="true"></span>
+    </button>
+  </main>
+
+<script>
+  const photoInput = document.getElementById('photoInput');
+  const storyPhoto = document.getElementById('storyPhoto');
+
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+
+    storyPhoto.src = URL.createObjectURL(file);
+    storyPhoto.hidden = false;
+  });
+</script>
+</body>
+</html>
